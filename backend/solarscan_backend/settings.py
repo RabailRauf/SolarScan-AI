@@ -112,7 +112,7 @@ GS_BUCKET_NAME = os.environ.get("GS_BUCKET_NAME", "")
 if GS_BUCKET_NAME:
     STORAGES["default"] = {"BACKEND": "storages.backends.gcloud.GoogleCloudStorage"}
     GS_DEFAULT_ACL = None
-    GS_QUERYSTRING_AUTH = False
+    GS_QUERYSTRING_AUTH = True
 
 CORS_ALLOWED_ORIGINS = [
     o for o in os.environ.get("CORS_ALLOWED_ORIGINS", "").split(",") if o
