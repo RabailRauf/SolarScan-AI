@@ -1,5 +1,5 @@
 // S1-5: Small fetch-based API client for the Django REST backend
-const API_BASE = 'http://localhost:8000'
+const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
 async function request(method, path, body, isForm) {
   const options = { method, credentials: 'include', headers: {} }
