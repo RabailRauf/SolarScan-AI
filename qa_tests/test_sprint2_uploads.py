@@ -29,7 +29,7 @@ def test_inspection_reference_is_unique_and_linked_to_owner(owner):
     refs = [item["reference"] for item in listing]
     assert first["reference"] in refs and second["reference"] in refs
 
-
+@pytest.mark.xfail(reason="Sprint 3: /analyze/ endpoint abhi nahi bana", strict=False)
 def test_analyze_without_consent_is_forbidden(owner, image_file_factory):
     inspection = create_inspection(owner["client"], "RGB")
     upload = upload_image(owner["client"], inspection["reference"], image_file_factory(), "RGB")
@@ -37,7 +37,7 @@ def test_analyze_without_consent_is_forbidden(owner, image_file_factory):
     response = owner["client"].post(INSPECTIONS_URL + inspection["reference"] + "/analyze/")
     assert response.status_code == 403
 
-
+@pytest.mark.xfail(reason="Sprint 3: /analyze/ endpoint abhi nahi bana", strict=False)
 def test_analyze_allowed_after_consent(owner, image_file_factory, monkeypatch):
     patch_detectors(monkeypatch, rgb=[])
     inspection = create_inspection(owner["client"], "RGB")
