@@ -1,3 +1,6 @@
+from django.middleware.csrf import get_token
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie
 # S1-6 + S1-10: Register, login, logout and current-user (me) API views
 from django.contrib.auth import authenticate, login, logout
 from rest_framework import status
@@ -8,7 +11,13 @@ from rest_framework.views import APIView
 
 from .serializers import RegisterSerializer, UserSerializer
 
+@method_decorator(ensure_csrf_cookie, name='dispatch')
+class CSRFTokenView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
 
+    def get(self, request):
+        return Response({'csrfToken': get_token(request)})
 class RegisterView(CreateAPIView):
     serializer_class = RegisterSerializer
     permission_classes = [AllowAny]

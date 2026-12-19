@@ -6,7 +6,7 @@ from core import views_auth
 from core import views_inspection, views_consent, views_upload
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/auth/register/', views_auth.RegisterView.as_view(), name='register'),
+    path('api/auth/csrf/', views_auth.CSRFTokenView.as_view(), name='csrf'),
     path('api/auth/login/', views_auth.LoginView.as_view(), name='login'),
     path('api/auth/logout/', views_auth.LogoutView.as_view(), name='logout'),
     path('api/auth/me/', views_auth.MeView.as_view(), name='me'),
