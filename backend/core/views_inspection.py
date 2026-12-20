@@ -1,4 +1,6 @@
 # S2-2: Inspection create / list / detail API views
+from django.shortcuts import get_object_or_404
+from rest_framework.views import APIView
 from rest_framework import status
 from rest_framework.generics import ListCreateAPIView, RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated
@@ -31,3 +33,17 @@ class InspectionDetailView(RetrieveAPIView):
     serializer_class = InspectionSerializer
     permission_classes = [IsAuthenticated, IsOwnerOrAdmin]
     lookup_field = 'reference'
+class InspectionAnalyzePlaceholderView(APIView):
+    permission_classes = [IsAuthenticated, IsOwnerOrAdmin]
+
+    def post(self, request, reference):
+        inspection = get_object_or_404(
+            Inspection,
+            reference=reference
+        )
+        self.check_object_permissions(request, inspection)
+
+        return Response(
+            {'detail': 'Image analysis will be available in Sprint 3.'},
+            status=status.HTTP_501_NOT_IMPLEMENTED
+        )
